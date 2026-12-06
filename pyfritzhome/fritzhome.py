@@ -359,13 +359,17 @@ class Fritzhome(object):
         wait and self.wait_device_txbusy(ain)
 
     def set_window_open(self, ain, seconds, wait=False):
-        """Set the thermostate target temperature."""
-        endtimestamp = int(time.time() + seconds)
+        """Enable window-open mode."""
+        endtimestamp = int(time.time() + seconds) if seconds > 0 else 0
 
         self._aha_request(
             "sethkrwindowopen", ain=ain, param={"endtimestamp": endtimestamp}
         )
         wait and self.wait_device_txbusy(ain)
+
+    def set_window_close(self, ain, wait=False):
+        """Disable window-open mode."""
+        self.set_window_open(ain, 0, wait)
 
     def set_boost_mode(self, ain, seconds, wait=False):
         """Set the thermostate to boost mode."""
